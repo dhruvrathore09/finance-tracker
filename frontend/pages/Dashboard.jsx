@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import api from "../src/api/axios";
 import SummaryCards from "../components/SummaryCards";
-import Calculator from "../components/Calculator";
 import { useAuth } from "../context/AuthContext";
 import { ArrowRight, Receipt } from "lucide-react";
 import {
@@ -134,57 +133,51 @@ const Dashboard = () => {
         </div>
       </div>
 
-      {/* Recent transactions + Calculator */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6">
-        <div className="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="font-heading font-semibold text-ink-900">Recent Transactions</h2>
-            <Link
-              to="/transactions"
-              className="flex items-center gap-1 text-xs font-medium text-primary-600 hover:underline"
-            >
-              View all <ArrowRight size={13} />
-            </Link>
-          </div>
+      {/* Recent transactions widget */}
+      <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5">
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="font-heading font-semibold text-ink-900">Recent Transactions</h2>
+          <Link
+            to="/transactions"
+            className="flex items-center gap-1 text-xs font-medium text-primary-600 hover:underline"
+          >
+            View all <ArrowRight size={13} />
+          </Link>
+        </div>
 
-          {recent.length ? (
-            <div className="space-y-1">
-              {recent.map((t) => (
-                <div
-                  key={t._id}
-                  className="flex items-center justify-between py-2.5 px-2 rounded-lg hover:bg-gray-50 transition-colors"
-                >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                        t.type === "income" ? "bg-green-50" : "bg-red-50"
-                      }`}
-                    >
-                      <Receipt size={16} className={t.type === "income" ? "text-green-600" : "text-red-500"} />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium text-ink-800">{t.category}</p>
-                      <p className="text-xs text-gray-400">
-                        {new Date(t.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
-                      </p>
-                    </div>
-                  </div>
-                  <span
-                    className={`text-sm font-semibold ${t.type === "income" ? "text-green-600" : "text-red-500"}`}
+        {recent.length ? (
+          <div className="space-y-1">
+            {recent.map((t) => (
+              <div
+                key={t._id}
+                className="flex items-center justify-between py-2.5 px-2 rounded-lg hover:bg-gray-50 transition-colors"
+              >
+                <div className="flex items-center gap-3">
+                  <div
+                    className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
+                      t.type === "income" ? "bg-green-50" : "bg-red-50"
+                    }`}
                   >
-                    {t.type === "income" ? "+" : "-"}₹{t.amount.toLocaleString("en-IN")}
-                  </span>
+                    <Receipt size={16} className={t.type === "income" ? "text-green-600" : "text-red-500"} />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-ink-800">{t.category}</p>
+                    <p className="text-xs text-gray-400">
+                      {new Date(t.date).toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
+                    </p>
+                  </div>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <EmptyChart text="No transactions yet" sub="Your recent activity will show up here" />
-          )}
-        </div>
-
-        <div className="lg:col-span-1">
-          <Calculator />
-        </div>
+                <span
+                  className={`text-sm font-semibold ${t.type === "income" ? "text-green-600" : "text-red-500"}`}
+                >
+                  {t.type === "income" ? "+" : "-"}₹{t.amount.toLocaleString("en-IN")}
+                </span>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <EmptyChart text="No transactions yet" sub="Your recent activity will show up here" />
+        )}
       </div>
     </div>
   );
