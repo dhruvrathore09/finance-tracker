@@ -164,8 +164,10 @@
 
 **Dhruv Rathore**
 
-📧 **Email:** [dhruvrathore034@gmail.com](mailto:dhruvrathore034@gmail.com)
+**Email:** [dhruvrathore034@gmail.com](mailto:dhruvrathore034@gmail.com)
 
-📱 **Contact:** +91 8319456636
+**Contact:** +91 8319456636
 
-💼 **LinkedIn:** https://linkedin.com/in/dhruv-rathore
+**LinkedIn:** https://linkedin.com/in/dhruv-rathore
+
+**Link:** https://finance-tracker-six-ivory.vercel.app
